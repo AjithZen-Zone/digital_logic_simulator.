@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogicLab ⚡ | Digital Logic Simulator</title>
+    <meta name="description" content="A high-performance digital logic simulator with K-Maps, Truth Tables, and Quine-McCluskey minimization.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="bolt">⚡</span>
+                <h1>LogicLab</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="gates">
+                    <span class="icon">⊞</span> Single Gate
+                </li>
+                <li data-tab="truthtable">
+                    <span class="icon">▤</span> Truth Table
+                </li>
+                <li data-tab="kmap">
+                    <span class="icon">▦</span> K-Map
+                </li>
+                <li data-tab="minimizer">
+                    <span class="icon">⚙</span> Minimizer
+                </li>
+                <li data-tab="bitwise">
+                    <span class="icon">🔢</span> Bitwise
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>v1.0.0</p>
+                <div class="status-indicator">
+                    <span class="pulse"></span> Online
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search gates or expressions...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle">🌙</div>
+                    <div class="avatar">AV</div>
+                </div>
+            </header>
+
+            <div class="tab-content" id="gates">
+                <div class="section-header">
+                    <h2>Single Gate Simulator</h2>
+                    <p>Simulate individual logic gates with real-time propagation delay visualization.</p>
+                </div>
+                <div class="grid-layout">
+                    <div class="card control-panel">
+                        <h3>Gate Configuration</h3>
+                        <div class="input-group">
+                            <label>Gate Type</label>
+                            <select id="gate-type">
+                                <option value="AND">AND</option>
+                                <option value="OR">OR</option>
+                                <option value="NOT">NOT</option>
+                                <option value="NAND">NAND</option>
+                                <option value="NOR">NOR</option>
+                                <option value="XOR">XOR</option>
+                                <option value="XNOR">XNOR</option>
+                                <option value="BUFFER">BUFFER</option>
+                            </select>
+                        </div>
+                        <div class="input-group" id="input-count-group">
+                            <label>Inputs</label>
+                            <div class="segmented-control">
+                                <button class="active" data-val="2">2</button>
+                                <button data-val="3">3</button>
+                                <button data-val="4">4</button>
+                            </div>
+                        </div>
+                        <div class="input-switches" id="gate-inputs">
+                            <!-- Dynamic inputs -->
+                        </div>
+                    </div>
+                    <div class="card visualizer">
+                        <div class="gate-display">
+                            <div class="gate-symbol" id="gate-symbol-svg">
+                                <!-- SVG will be injected here -->
+                            </div>
+                            <div class="output-display">
+                                <span class="label">Result</span>
+                                <span class="value" id="gate-output">0</span>
+                            </div>
+                        </div>
+                        <div class="stats-panel">
+                            <div class="stat">
+                                <span class="stat-label">Delay</span>
+                                <span class="stat-value">10.0 ns</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Power</span>
+                                <span class="stat-value">4.2 μW</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="truthtable">
+                <div class="section-header">
+                    <h2>Truth Table Generator</h2>
+                    <p>Build tables for complex Boolean expressions or built-in gates.</p>
+                </div>
+                <div class="card">
+                    <div class="expression-builder">
+                        <input type="text" id="tt-expression" placeholder="Enter expression e.g. (A & B) | ~C" spellcheck="false">
+                        <button class="btn-primary" id="btn-gen-tt">Generate Table</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="tt-output">
+                            <thead>
+                                <!-- Dynamic -->
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="kmap">
+                <div class="section-header">
+                    <h2>Karnaugh Map</h2>
+                    <p>Visual simplification tool for 2, 3, and 4 variables.</p>
+                </div>
+                <div class="grid-layout">
+                    <div class="card">
+                        <h3>Minterms</h3>
+                        <p class="hint">Enter comma-separated minterms (e.g. 0,1,3,7)</p>
+                        <input type="text" id="kmap-minterms" placeholder="0, 1, 2, 3">
+                        <div class="kmap-controls">
+                            <select id="kmap-vars">
+                                <option value="2">2 Variables (A, B)</option>
+                                <option value="3">3 Variables (A, B, C)</option>
+                                <option value="4" selected>4 Variables (A, B, C, D)</option>
+                            </select>
+                            <button class="btn-primary" id="btn-gen-kmap">Update Map</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Visual Map</h3>
+                        <div id="kmap-grid-container" class="kmap-grid">
+                            <!-- Dynamic K-Map -->
+                        </div>
+                        <div class="result-box">
+                            <label>Simplified SOP:</label>
+                            <div id="kmap-result" class="code-result">1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="minimizer">
+                <div class="section-header">
+                    <h2>Logic Minimizer</h2>
+                    <p>Exact minimization using the Quine-McCluskey algorithm.</p>
+                </div>
+                <div class="card">
+                    <div class="input-group">
+                        <label>Boolean Expression</label>
+                        <input type="text" id="qm-expression" placeholder="A & ~B | A & B & ~C">
+                    </div>
+                    <button class="btn-primary" id="btn-minimize">Minimize Now</button>
+                    <div class="comparison-grid">
+                        <div class="comp-card">
+                            <label>Original</label>
+                            <div id="qm-orig" class="expr-display">---</div>
+                        </div>
+                        <div class="comp-card highlight">
+                            <label>Minimized</label>
+                            <div id="qm-min" class="expr-display">---</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="bitwise">
+                 <div class="section-header">
+                    <h2>Bitwise Operations</h2>
+                    <p>Binary manipulation for 8, 16, or 32-bit integers.</p>
+                </div>
+                <div class="grid-layout">
+                    <div class="card">
+                        <div class="input-group">
+                            <label>Value A</label>
+                            <input type="text" id="bw-a" value="15">
+                        </div>
+                        <div class="input-group">
+                            <label>Value B</label>
+                            <input type="text" id="bw-b" value="7">
+                        </div>
+                        <div class="input-group">
+                            <label>Width</label>
+                            <select id="bw-width">
+                                <option value="8">8-bit</option>
+                                <option value="16">16-bit</option>
+                                <option value="32">32-bit</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="bitwise-results" id="bw-results">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="logic.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
